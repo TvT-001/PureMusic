@@ -1,0 +1,184 @@
+:root {
+  --bg-main: #ffffff;
+  --bg-sidebar: #fafafa;
+  --bg-subtle: #f4f5f7;
+  --bg-hover: #f6f7f9;
+  --bg-active-row: #f2fbf6;
+  --text-primary: #1a1a1a;
+  --text-secondary: #7b7f86;
+  --text-muted: #a8acb3;
+  --border-hairline: #efefef;
+  --border-control: #e1e3e8;
+  --accent: #31c27c;
+  --accent-hover: #28b16f;
+  --accent-soft: rgba(49, 194, 124, 0.12);
+  --like-red: #ff5a5f;
+  --shadow-modal: 0 12px 36px rgba(0, 0, 0, 0.10);
+  --shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+input {
+  font-family: inherit;
+  user-select: text;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  outline: none;
+}
+
+/* Custom ultra-clean white scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e4e8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c8ccd2;
+}
+
+.app-shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+  border: 1px solid #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-shell.is-maximized {
+  border: none;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  font-size: 13px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.btn-outline:hover {
+  background: var(--bg-hover);
+  border-color: #cfd3da;
+}
+
+.btn-outline.danger:hover {
+  color: #e54d42;
+  border-color: #f3b7b3;
+  background: #fff7f6;
+}
+
+/* Playing 3-bar equalizer animation */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+  width: 13px;
+}
+
+.eq-bars span {
+  width: 2.5px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: eqBounce 0.85s ease-in-out infinite;
+}
+
+.eq-bars span:nth-child(1) {
+  height: 55%;
+  animation-delay: 0s;
+}
+.eq-bars span:nth-child(2) {
+  height: 100%;
+  animation-delay: 0.2s;
+}
+.eq-bars span:nth-child(3) {
+  height: 70%;
+  animation-delay: 0.4s;
+}
+
+.eq-bars.paused span {
+  animation-play-state: paused;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
